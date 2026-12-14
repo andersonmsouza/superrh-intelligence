@@ -34,6 +34,7 @@ Configuração do Supabase (CLI 3.6, fixado em `package.json`) e migrations vers
 20. `…_entrevistador_desativado.sql` (Fase 10): uma entrevista continua editável se o entrevistador foi desativado; a equipe só é conferida quando o entrevistador é escolhido ou trocado (checklist, I-2).
 21. `…_processo_em_andamento.sql` (Fase 10): candidato retirado da unidade continua visível durante o processo em andamento (D-63); indicadores separam o que ficou parado em vagas encerradas (D-64).
 22. `…_modo_demonstracao.sql` (Fase 10, D-65 a D-67): modo demonstração, **desligado em todo banco** até ser marcado em `private.settings` (só no `superrh-demo`). Bloqueios para quem usa o painel, IA desligada com aviso e `demo_restore`, a restauração diária. Teste: `SUPABASE_YES=1 npm run test:demo` (no `superrh-dev`, dentro de uma transação desfeita).
+23. `…_demo_restauracao_safeupdate.sql` (Fase 10): a restauração passa a usar `where true` nas limpezas. A API do Supabase carrega a extensão pg-safeupdate, que recusa `DELETE` sem `WHERE`; isso só apareceu no site publicado. O `test:demo` agora confere a definição da função.
 
 ## Testes sem Docker
 

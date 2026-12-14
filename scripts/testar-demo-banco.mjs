@@ -75,10 +75,13 @@ const newApp = `(select id from public.job_applications where job_id = '${firstJ
 
 const lines = [
   "begin;",
-  "select plan(19);",
+  "select plan(20);",
   `insert into auth.users (id, email) values ${demoPersonas.map((p) => `('${users[p.key]}', 'teste.${demoEmail(p.key)}')`).join(", ")};`,
   `select throws_ok($$ select public.demo_restore('{}'::jsonb) $$, '42501', null, 'Fora da demonstração, a restauração se recusa');`,
   `select ok(not public.demo_mode(), 'superrh-dev não está marcado como demonstração');`,
+  // A API do Supabase carrega a extensão pg-safeupdate, que recusa DELETE/UPDATE sem
+  // WHERE (e não pode ser carregada neste teste): confere a definição da função.
+  `select ok(pg_get_functiondef('public.demo_restore(jsonb)'::regprocedure) !~* '(delete from|update)\\s+[a-z_.]+\\s*;', 'Restauração sem DELETE/UPDATE sem WHERE (pg-safeupdate)');`,
   "insert into private.settings (key, value) values ('modo_demonstracao', 'sim');",
   `select lives_ok($$ select public.demo_restore($json$${json}$json$::jsonb) $$, 'Restaura o conjunto fictício');`,
   `select is((select count(*)::int from public.candidates), ${data.candidates.length}, 'Só os candidatos fictícios');`,
