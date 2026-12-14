@@ -1,0 +1,35 @@
+[project]
+name = "superrh-processamento"
+version = "0.1.0"
+description = "SuperRH Intelligence — serviço de processamento de currículos e IA (Fase 7)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic>=2.20.0",
+    "fastapi>=0.168.0",
+    "google-genai>=3.9.0",
+    "pydantic>=2.14.4",
+    "pypdf>=7.3.1",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "supabase>=2.34.1",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "integracao: usa o Supabase de desenvolvimento (superrh-dev) com dados fictícios",
+  "ia_real: chama o fornecedor de IA de verdade (consome a cota)",
+]
+addopts = "-m 'not integracao and not ia_real'"
+
+[dependency-groups]
+dev = [
+    "fpdf2>=2.9.0",
+    "pillow>=13.0.0",
+    "pytest>=9.2.0",
+]

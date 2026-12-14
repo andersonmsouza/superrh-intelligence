@@ -1,0 +1,9 @@
+# Quebras de linha LF no repositório, independentemente do sistema operacional.
+* text=auto eol=lf
+
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary

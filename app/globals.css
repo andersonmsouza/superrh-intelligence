@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+  Identidade visual do SuperRH Intelligence (Fase 4, D-34).
+  Linguagem: etiquetas de gôndola de supermercado. Não usa a marca do cliente.
+  - paper:   fundo da página
+  - surface: cartões e painéis sobre o fundo
+  - sunken:  áreas rebaixadas (menu lateral, cabeçalhos de tabela)
+  - ink:     texto principal; ink-soft: texto secundário
+  - tag:     amarelo da etiqueta de preço (ação principal, item ativo, destaque)
+  - offer:   vermelho de oferta, só para erro e ação destrutiva
+  - fresh:   verde de hortifrúti, só para estado positivo (ativo, sucesso)
+  - rail:    metal do trilho da gôndola (detalhes decorativos)
+  - line:    bordas e divisórias
+  Contraste: texto ink e ink-soft passam AA sobre paper, surface e sunken nos
+  dois temas; tag é sempre fundo de texto tag-ink.
+*/
+:root {
+  --paper: #fafaf7;
+  --surface: #ffffff;
+  --sunken: #f1f1ec;
+  --ink: #1d1d1b;
+  --ink-soft: #55554f;
+  --tag: #ffd23f;
+  --tag-soft: #fff3c4;
+  --tag-ink: #1d1d1b;
+  --offer: #c4211a;
+  --fresh: #1f7a3a;
+  --rail: #c9ced6;
+  --line: #e3e3dc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141413;
+    --surface: #1c1c1a;
+    --sunken: #111110;
+    --ink: #f3f3ef;
+    --ink-soft: #b4b4ac;
+    --tag: #ffd23f;
+    --tag-soft: #3a3214;
+    --tag-ink: #1d1d1b;
+    --offer: #ff6b5f;
+    --fresh: #5fd38a;
+    --rail: #4a4d52;
+    --line: #2e2e2b;
+  }
+}
+
+/* Impressão: sempre cores claras (o tema escuro sairia ilegível no papel). */
+@media print {
+  :root {
+    --paper: #ffffff;
+    --surface: #ffffff;
+    --sunken: #f1f1ec;
+    --ink: #1d1d1b;
+    --ink-soft: #55554f;
+    --tag: #ffd23f;
+    --tag-soft: #fff3c4;
+    --tag-ink: #1d1d1b;
+    --offer: #c4211a;
+    --fresh: #1f7a3a;
+    --rail: #c9ced6;
+    --line: #d6d6cf;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-tag: var(--tag);
+  --color-tag-soft: var(--tag-soft);
+  --color-tag-ink: var(--tag-ink);
+  --color-offer: var(--offer);
+  --color-fresh: var(--fresh);
+  --color-rail: var(--rail);
+  --color-line: var(--line);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--offer);
+    outline-offset: 3px;
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+}
+
+/* Títulos estreitos, como letreiros de loja (eixo de largura da Archivo). */
+@utility font-display {
+  font-family: var(--font-display);
+  font-stretch: 62%;
+}
+
+/* Código de barras decorativo das etiquetas. */
+@utility barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 2px,
+    transparent 2px 4px,
+    currentColor 4px 5px,
+    transparent 5px 8px,
+    currentColor 8px 11px,
+    transparent 11px 13px
+  );
+}

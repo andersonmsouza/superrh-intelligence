@@ -1,0 +1,47 @@
+{
+  "name": "analisador-de-curriculo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:types": "supabase gen types --remote --lang typescript --schema public > lib/supabase/database.types.ts",
+    "test:db": "node scripts/test-db.mjs omlahripqjjqsufmzfcy",
+    "test:auth": "node scripts/teste-auth-integracao.mjs",
+    "test:demo": "node scripts/testar-demo-banco.mjs",
+    "test:unit": "vitest run",
+    "test:e2e": "next build && playwright test",
+    "demo:criar": "node scripts/dados-ficticios.mjs --criar",
+    "demo:limpar": "node scripts/dados-ficticios.mjs --limpar",
+    "ia:servico": "cd backend && uv run uvicorn superrh.app:app --host 127.0.0.1 --port 8000",
+    "ia:processar": "cd backend && uv run python -m superrh.trabalhador",
+    "test:ia": "cd backend && uv run pytest",
+    "test:ia:integracao": "cd backend && uv run pytest -m integracao -p no:warnings",
+    "recebimento:simular": "cd backend && uv run python -m ferramentas.simular_email",
+    "n8n:gerar-fluxo": "node automacoes/n8n/gerar-fluxo.mjs",
+    "n8n": "node automacoes/iniciar-n8n.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.120.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "supabase": "3.6.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "5.1.2"
+  }
+}
