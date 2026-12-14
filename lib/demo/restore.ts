@@ -109,12 +109,17 @@ export async function demoAccessToken(personaKey: string) {
   const persona = demoPersonas.find((p) => p.key === personaKey && p.login);
   if (!persona) throw new Error("Perfil de demonstração desconhecido.");
   const admin = await demoAdmin();
-  const generate = () => admin.auth.admin.generateLink({ type: "magiclink", email: demoEmail(persona.key) });
-  let { data, error } = await generate();
-  if (error || !data.properties?.hashed_token) {
-    await restoreDemo();
-    ({ data, error } = await generate());
-  }
+  // O link mágico cria a conta se ela não existir, então não serve para saber se a
+  // demonstração já foi carregada: quem decide é o perfil da conta fictícia.
+  const { data: users, error: usersError } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
+  if (usersError) throw usersError;
+  const account = users.users.find((user) => user.email === demoEmail(persona.key));
+  const profile = account
+    ? await admin.from("profiles").select("id").eq("id", account.id).eq("active", true).maybeSingle()
+    : null;
+  if (profile?.error) throw profile.error;
+  if (!profile?.data) await restoreDemo();
+  const { data, error } = await admin.auth.admin.generateLink({ type: "magiclink", email: demoEmail(persona.key) });
   if (error || !data.properties?.hashed_token) throw error ?? new Error("Não foi possível gerar o acesso.");
   return data.properties.hashed_token;
 }
