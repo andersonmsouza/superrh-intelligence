@@ -131,3 +131,16 @@
     transparent 11px 13px
   );
 }
+
+/*
+  Celular: o iPhone amplia a tela sozinho ao tocar num campo com letra menor que
+  16 px. Fora de qualquer @layer, esta regra vence os utilitários (text-sm) só em
+  telas pequenas. O zoom com os dedos continua permitido (acessibilidade).
+*/
+@media (max-width: 639.98px) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
