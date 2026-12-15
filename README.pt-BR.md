@@ -1,4 +1,5 @@
 # SuperRH Intelligence
+[🇺🇸 English version](README.md)
 
 Plataforma de recrutamento da rede cliente (Distrito Federal): banco de talentos centralizado, vagas e processos seletivos por unidade e análise de currículos com apoio de inteligência artificial. A decisão final é sempre humana.
 
