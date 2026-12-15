@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 
-import { Card, Notice, PageHeader, PageSkeleton } from "@/components/ui";
+import { ButtonLink, Card, Notice, PageHeader, PageSkeleton } from "@/components/ui";
 import { getCandidateAi } from "@/lib/ai/queries";
 import { modelLabel } from "@/lib/ai/rules";
 import { requireRole } from "@/lib/auth/dal";
@@ -39,9 +38,9 @@ async function ReviewProfile({ params }: { params: PageProps<"/painel/candidatos
   return (
     <div className="flex flex-col gap-6">
       <p className="text-sm">
-        <Link href={`/painel/candidatos/${id}`} className="font-semibold underline underline-offset-4">
+        <ButtonLink href={`/painel/candidatos/${id}`} size="sm">
           ← Voltar para a ficha
-        </Link>
+        </ButtonLink>
       </p>
       <PageHeader
         eyebrow={sheet.candidate.full_name ?? "Candidato"}

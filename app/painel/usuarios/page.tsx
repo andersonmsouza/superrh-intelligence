@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 
-import { Badge, Card, EmptyState, Notice, PageHeader, PageSkeleton } from "@/components/ui";
+import { Badge, ButtonLink, Card, EmptyState, Notice, PageHeader, PageSkeleton } from "@/components/ui";
 import { requireRole } from "@/lib/auth/dal";
 import { invitableRoles, roleLabels } from "@/lib/auth/roles";
 import { filterUsers, parseUserFilters, type UserFilters } from "@/lib/panel/user-filters";
@@ -152,9 +151,9 @@ async function Users({ searchParams }: { searchParams: PageProps<"/painel/usuari
 
           {isFiltered ? (
             <p className="text-sm">
-              <Link href="/painel/usuarios" className="font-semibold underline underline-offset-4">
+              <ButtonLink href="/painel/usuarios" size="sm">
                 Limpar filtros
-              </Link>
+              </ButtonLink>
             </p>
           ) : null}
 

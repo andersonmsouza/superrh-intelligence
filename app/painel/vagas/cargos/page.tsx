@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 
-import { Badge, Card, PageHeader, PageSkeleton, SectionHeading } from "@/components/ui";
+import { Badge, ButtonLink, Card, PageHeader, PageSkeleton, SectionHeading } from "@/components/ui";
 import { requireRole } from "@/lib/auth/dal";
 import { listPositions } from "@/lib/jobs/queries";
 
@@ -26,9 +25,9 @@ async function Positions() {
   return (
     <div className="flex flex-col gap-8">
       <p className="text-sm">
-        <Link href="/painel/vagas" className="font-semibold underline underline-offset-4">
+        <ButtonLink href="/painel/vagas" size="sm">
           ← Vagas
-        </Link>
+        </ButtonLink>
       </p>
       <PageHeader
         title="Cargos"

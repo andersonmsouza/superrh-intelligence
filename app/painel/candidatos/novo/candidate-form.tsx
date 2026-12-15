@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
 
 import { Button, Field, FormMessage, initialFormState } from "@/components/form";
 
 import { registerCandidate, type RegisterState } from "../actions";
+import { ButtonLink } from "@/components/ui";
 
 /** Cadastro manual de candidato. Validado aqui e de novo no banco. */
 export function CandidateForm({ regions }: { regions: string[] }) {
@@ -74,9 +74,9 @@ export function CandidateForm({ regions }: { regions: string[] }) {
       <FormMessage state={state} />
       {state.duplicateId ? (
         <p className="text-sm">
-          <Link href={`/painel/candidatos/${state.duplicateId}`} className="font-semibold underline underline-offset-4">
+          <ButtonLink href={`/painel/candidatos/${state.duplicateId}`} size="sm">
             Abrir o cadastro existente
-          </Link>
+          </ButtonLink>
         </p>
       ) : null}
 

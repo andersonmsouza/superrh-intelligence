@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 import { UnitTag } from "@/components/panel/unit-tag";
 import { MetricsSummary } from "@/components/recruitment/metrics-summary";
-import { Badge, Card, EmptyState, Notice, PageSkeleton, SectionHeading, Stat } from "@/components/ui";
+import { Badge, ButtonLink, Card, EmptyState, Notice, PageSkeleton, SectionHeading, Stat } from "@/components/ui";
 import { requireActiveProfile } from "@/lib/auth/dal";
 import { roleLabels } from "@/lib/auth/roles";
 import { countAvailableForUnit } from "@/lib/candidates/queries";
@@ -50,9 +50,9 @@ async function UnitEnvironment({ params }: { params: PageProps<"/painel/unidades
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-4">
         {isGeneral ? (
-          <Link href="/painel" className="text-sm font-semibold text-ink-soft underline-offset-4 hover:underline">
+          <ButtonLink href="/painel" size="sm" className="self-start">
             ← Visão geral
-          </Link>
+          </ButtonLink>
         ) : null}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="sr-only">
@@ -76,12 +76,10 @@ async function UnitEnvironment({ params }: { params: PageProps<"/painel/unidades
           <SectionHeading
             id="equipe"
             aside={
-              <Link
-                href={isGeneral ? `/painel/usuarios?unidade=${unit.code}` : "/painel/usuarios"}
-                className="font-semibold text-ink underline underline-offset-4"
-              >
+              <ButtonLink
+                href={isGeneral ? `/painel/usuarios?unidade=${unit.code}` : "/painel/usuarios"} size="sm">
                 Gerenciar equipe
-              </Link>
+              </ButtonLink>
             }
           >
             Equipe
@@ -136,9 +134,9 @@ async function UnitEnvironment({ params }: { params: PageProps<"/painel/unidades
           <SectionHeading
             id="vagas"
             aside={
-              <Link href={jobsLink} className="font-semibold text-ink underline underline-offset-4">
+              <ButtonLink href={jobsLink} size="sm">
                 Ver todas
-              </Link>
+              </ButtonLink>
             }
           >
             Vagas
@@ -180,9 +178,9 @@ async function UnitEnvironment({ params }: { params: PageProps<"/painel/unidades
                   hint="Pela região de moradia ou cadastrados pela equipe"
                 />
               </dl>
-              <Link href={candidatesLink} className="text-sm font-semibold underline underline-offset-4">
+              <ButtonLink href={candidatesLink} size="sm">
                 Ver candidatos da unidade
-              </Link>
+              </ButtonLink>
             </div>
           ) : (
             <EmptyState title="Nenhum candidato disponível para a unidade.">

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 
-import { Card, Notice, PageHeader, PageSkeleton } from "@/components/ui";
+import { ButtonLink, Card, Notice, PageHeader, PageSkeleton } from "@/components/ui";
 import { requireActiveProfile } from "@/lib/auth/dal";
 import { listRegions } from "@/lib/candidates/queries";
 import { isDemo } from "@/lib/demo/mode";
@@ -27,9 +26,9 @@ async function NewCandidate() {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-sm">
-        <Link href="/painel/candidatos" className="font-semibold underline underline-offset-4">
+        <ButtonLink href="/painel/candidatos" size="sm">
           ← Candidatos
-        </Link>
+        </ButtonLink>
       </p>
       <PageHeader
         title="Cadastrar candidato"

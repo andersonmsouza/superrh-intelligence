@@ -1,9 +1,45 @@
+import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
 /*
   Componentes de apresentação do painel (Fase 4). Sem estado e sem dados:
   recebem tudo por props, para servirem a qualquer perfil.
 */
+
+const buttonVariants = {
+  primary: "bg-tag text-tag-ink hover:brightness-95",
+  secondary: "border border-line bg-paper text-ink hover:bg-line/40",
+  danger: "border border-offer/50 bg-paper text-offer hover:bg-offer/10",
+  // Confirmação final de uma ação destrutiva (dentro da janela de confirmação).
+  destructive: "bg-offer text-paper hover:brightness-95",
+} as const;
+
+const buttonSizes = {
+  md: "px-4 py-2.5",
+  // Ações dentro de cartões, listas e cabeçalhos de seção.
+  sm: "px-3 py-1.5",
+} as const;
+
+export type ButtonVariant = keyof typeof buttonVariants;
+export type ButtonSize = keyof typeof buttonSizes;
+
+/** Classes de botão, compartilhadas por <Button> e <ButtonLink> para os dois ficarem iguais. */
+export function buttonClass({ variant = "secondary", size = "md" }: { variant?: ButtonVariant; size?: ButtonSize } = {}) {
+  return `inline-flex items-center justify-center gap-1.5 rounded-md text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${buttonSizes[size]} ${buttonVariants[variant]}`;
+}
+
+/**
+ * Link com aparência de botão, para ir a outra página. Continua sendo um link
+ * (abre em nova aba, aparece como link para leitores de tela); só o visual muda.
+ */
+export function ButtonLink({
+  variant = "secondary",
+  size = "md",
+  className = "",
+  ...props
+}: ComponentProps<typeof Link> & { variant?: ButtonVariant; size?: ButtonSize }) {
+  return <Link className={`${buttonClass({ variant, size })} ${className}`} {...props} />;
+}
 
 /** Título da página, com linha de contexto opcional acima e ações à direita. */
 export function PageHeader({

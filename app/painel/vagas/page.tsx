@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { Badge, Card, EmptyState, Notice, PageHeader, PageSkeleton } from "@/components/ui";
+import { Badge, ButtonLink, Card, EmptyState, Notice, PageHeader, PageSkeleton } from "@/components/ui";
 import { requireActiveProfile } from "@/lib/auth/dal";
 import { listJobs, listPositions } from "@/lib/jobs/queries";
 import { hasJobFilters, jobStatusLabels, jobStatusTone as statusTone, parseJobFilters } from "@/lib/jobs/rules";
@@ -145,10 +145,10 @@ async function Jobs({ searchParams }: { searchParams: PageProps<"/painel/vagas">
           {items.length} {items.length === 1 ? "vaga" : "vagas"}
           {filtered ? (
             <>
-              {" · "}
-              <Link href="/painel/vagas" className="font-semibold text-ink underline underline-offset-4">
+              {" "}
+              <ButtonLink href="/painel/vagas" size="sm" className="ml-2">
                 Limpar filtros
-              </Link>
+              </ButtonLink>
             </>
           ) : null}
         </p>

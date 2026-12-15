@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { PrintButton } from "@/components/print-button";
 import { MatchDetails } from "@/components/ai/match-details";
 import { ScoreBadge } from "@/components/ai/score";
-import { Badge, Card, PageHeader, PageSkeleton } from "@/components/ui";
+import { Badge, ButtonLink, Card, PageHeader, PageSkeleton } from "@/components/ui";
 import { getApplicationAnalysis, getApplicationScores } from "@/lib/ai/queries";
 import { modelLabel } from "@/lib/ai/rules";
 import { requireActiveProfile } from "@/lib/auth/dal";
@@ -58,9 +57,9 @@ async function JobReport({ params }: { params: PageProps<"/painel/vagas/[id]/rel
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link href={`/painel/vagas/${id}`} className="text-sm font-semibold underline underline-offset-4">
+        <ButtonLink href={`/painel/vagas/${id}`} size="sm">
           ← Voltar para a vaga
-        </Link>
+        </ButtonLink>
         <PrintButton />
       </div>
       <p className="hidden border-b border-line pb-2 text-xs text-ink-soft print:block">

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 
-import { Card, Notice, PageHeader, PageSkeleton } from "@/components/ui";
+import { ButtonLink, Card, Notice, PageHeader, PageSkeleton } from "@/components/ui";
 import { requireActiveProfile } from "@/lib/auth/dal";
 import { isUuid } from "@/lib/candidates/rules";
 import { getJob, listPositions } from "@/lib/jobs/queries";
@@ -40,9 +39,9 @@ async function EditJob({
   return (
     <div className="flex flex-col gap-6">
       <p className="text-sm">
-        <Link href={`/painel/vagas/${id}`} className="font-semibold underline underline-offset-4">
+        <ButtonLink href={`/painel/vagas/${id}`} size="sm">
           ← Voltar para a vaga
-        </Link>
+        </ButtonLink>
       </p>
       {query.vaga === "copia" ? <Notice>Cópia criada como rascunho. Revise o conteúdo e publique quando estiver pronta.</Notice> : null}
       <PageHeader eyebrow={job.unit ? `Unidade ${job.unit.code} · ${job.unit.name}` : undefined} title="Editar vaga" />

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 
 import { UnitTag } from "@/components/panel/unit-tag";
-import { Badge, Card, EmptyState, Notice, PageHeader, PageSkeleton } from "@/components/ui";
+import { Badge, ButtonLink, Card, EmptyState, Notice, PageHeader, PageSkeleton } from "@/components/ui";
 import { requireRole } from "@/lib/auth/dal";
 import { unitHref } from "@/lib/navigation";
 import { listUnits } from "@/lib/panel/queries";
@@ -41,12 +40,10 @@ async function Units() {
                   <UnitTag code={unit.code} name={unit.name} location={unit.location} />
                   <div className="flex items-center gap-3">
                     {unit.active ? <Badge tone="positive">Ativa</Badge> : <Badge tone="negative">Desativada</Badge>}
-                    <Link
-                      href={unitHref(unit.code)}
-                      className="text-sm font-semibold underline underline-offset-4"
-                    >
+                    <ButtonLink
+                      href={unitHref(unit.code)} size="sm">
                       Abrir
-                    </Link>
+                    </ButtonLink>
                   </div>
                 </div>
                 <details className="rounded-md border border-line px-3 py-2">

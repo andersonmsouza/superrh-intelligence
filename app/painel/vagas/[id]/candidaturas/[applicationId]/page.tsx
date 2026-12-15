@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -10,7 +9,7 @@ import { RequestAnalysis } from "@/components/ai/request-analysis";
 import { ScoreBadge } from "@/components/ai/score";
 import { MoveApplication } from "@/components/recruitment/move-application";
 import { EditInterview, EvaluationForm, InterviewForm } from "@/components/recruitment/process-forms";
-import { Badge, Card, Notice, PageHeader, PageSkeleton, SectionHeading } from "@/components/ui";
+import { Badge, ButtonLink, Card, Notice, PageHeader, PageSkeleton, SectionHeading } from "@/components/ui";
 import { getApplicationAnalysis } from "@/lib/ai/queries";
 import { isActiveJob, modelLabel } from "@/lib/ai/rules";
 import { requireActiveProfile } from "@/lib/auth/dal";
@@ -99,9 +98,9 @@ async function ApplicationDetail({ params }: { params: PageProps<"/painel/vagas/
     <div className="flex flex-col gap-8">
       <AutoRefresh active={active} />
       <p className="text-sm">
-        <Link href={`/painel/vagas/${id}`} className="font-semibold underline underline-offset-4">
+        <ButtonLink href={`/painel/vagas/${id}`} size="sm">
           ← {job.title}
-        </Link>
+        </ButtonLink>
       </p>
       <PageHeader eyebrow={`Candidatura na vaga: ${job.title}`} title={name} />
       <div className="flex flex-wrap items-center gap-3">
@@ -109,9 +108,9 @@ async function ApplicationDetail({ params }: { params: PageProps<"/painel/vagas/
           {application.stage?.name ?? "Sem etapa"}
         </Badge>
         {application.candidate ? (
-          <Link href={`/painel/candidatos/${application.candidate.id}`} className="text-sm font-semibold underline underline-offset-4">
+          <ButtonLink href={`/painel/candidatos/${application.candidate.id}`} size="sm">
             Abrir a ficha do candidato
-          </Link>
+          </ButtonLink>
         ) : null}
       </div>
       {process.failed || analysis.failed ? <Notice tone="negative">Parte da candidatura não carregou. Recarregue a página.</Notice> : null}

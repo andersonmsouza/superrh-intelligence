@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 import { UnitTag } from "@/components/panel/unit-tag";
 import { MetricsSummary } from "@/components/recruitment/metrics-summary";
-import { Badge, EmptyState, Notice, PageHeader, PageSkeleton, SectionHeading, Stat } from "@/components/ui";
+import { Badge, buttonClass, ButtonLink, EmptyState, Notice, PageHeader, PageSkeleton, SectionHeading, Stat } from "@/components/ui";
 import { countInboundAttention } from "@/lib/inbound/queries";
 import { requireActiveProfile } from "@/lib/auth/dal";
 import { countCandidates } from "@/lib/candidates/queries";
@@ -60,9 +60,9 @@ async function Overview() {
       {inboundAttention ? (
         <Notice tone="negative">
           {inboundAttention === 1 ? "1 currículo recebido precisa" : `${inboundAttention} currículos recebidos precisam`} de atenção.{" "}
-          <Link href="/painel/recebimentos" className="font-semibold underline underline-offset-4">
+          <ButtonLink href="/painel/recebimentos" size="sm">
             Ver recebimentos
-          </Link>
+          </ButtonLink>
         </Notice>
       ) : null}
 
@@ -82,9 +82,9 @@ async function Overview() {
         <SectionHeading
           id="talentos"
           aside={
-            <Link href="/painel/candidatos" className="font-semibold text-ink underline underline-offset-4">
+            <ButtonLink href="/painel/candidatos" size="sm">
               Abrir banco de talentos
-            </Link>
+            </ButtonLink>
           }
         >
           Vagas e banco de talentos
@@ -94,9 +94,9 @@ async function Overview() {
             label="Vagas abertas"
             value={totalOpenJobs}
             hint={
-              <Link href="/painel/vagas?situacao=aberta" className="font-semibold text-ink underline underline-offset-4">
+              <ButtonLink href="/painel/vagas?situacao=aberta" size="sm">
                 Ver vagas
-              </Link>
+              </ButtonLink>
             }
           />
           <Stat label="Candidatos" value={candidates.total} />
@@ -105,9 +105,9 @@ async function Overview() {
             value={candidates.regionReview}
             hint={
               candidates.regionReview ? (
-                <Link href="/painel/candidatos?revisao=regiao" className="font-semibold text-ink underline underline-offset-4">
+                <ButtonLink href="/painel/candidatos?revisao=regiao" size="sm">
                   Revisar
-                </Link>
+                </ButtonLink>
               ) : (
                 "Nenhum pendente"
               )
@@ -118,9 +118,9 @@ async function Overview() {
             value={candidates.duplicates}
             hint={
               candidates.duplicates ? (
-                <Link href="/painel/candidatos?duplicatas=sim" className="font-semibold text-ink underline underline-offset-4">
+                <ButtonLink href="/painel/candidatos?duplicatas=sim" size="sm">
                   Conferir
-                </Link>
+                </ButtonLink>
               ) : (
                 "Nenhuma"
               )
@@ -133,9 +133,9 @@ async function Overview() {
         <SectionHeading
           id="unidades"
           aside={
-            <Link href="/painel/unidades" className="font-semibold text-ink underline underline-offset-4">
+            <ButtonLink href="/painel/unidades" size="sm">
               Gerenciar unidades
-            </Link>
+            </ButtonLink>
           }
         >
           Unidades
@@ -171,7 +171,7 @@ async function Overview() {
                         <dd className="font-semibold tabular-nums">{openJobs.get(unit.id) ?? 0}</dd>
                       </div>
                     </dl>
-                    <span className="mt-auto text-sm font-semibold underline-offset-4 group-hover:underline">
+                    <span className={`${buttonClass({ size: "sm" })} mt-auto self-start`}>
                       Abrir a unidade →
                     </span>
                   </Link>

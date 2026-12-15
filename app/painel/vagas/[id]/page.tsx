@@ -5,7 +5,7 @@ import { Suspense } from "react";
 
 import { AutoRefresh } from "@/components/ai/auto-refresh";
 import { QueueBadge, ScoreBadge } from "@/components/ai/score";
-import { Badge, Card, EmptyState, Notice, PageHeader, PageSkeleton, SectionHeading } from "@/components/ui";
+import { Badge, ButtonLink, Card, EmptyState, Notice, PageHeader, PageSkeleton, SectionHeading } from "@/components/ui";
 import { getApplicationScores } from "@/lib/ai/queries";
 import { isActiveJob } from "@/lib/ai/rules";
 import { requireActiveProfile } from "@/lib/auth/dal";
@@ -99,9 +99,9 @@ async function JobDetail({
   return (
     <div className="flex flex-col gap-8">
       <p className="text-sm">
-        <Link href="/painel/vagas" className="font-semibold underline underline-offset-4">
+        <ButtonLink href="/painel/vagas" size="sm">
           ← Vagas
-        </Link>
+        </ButtonLink>
       </p>
       {notice ? <Notice>{notice}</Notice> : null}
       {detail.failed ? <Notice tone="negative">Parte da vaga não carregou. Recarregue a página.</Notice> : null}
@@ -160,9 +160,9 @@ async function JobDetail({
             id="candidatos-vaga"
             aside={
               applications.length ? (
-                <Link href={`/painel/vagas/${job.id}/relatorio`} className="font-semibold text-ink underline underline-offset-4">
+                <ButtonLink href={`/painel/vagas/${job.id}/relatorio`} size="sm">
                   Relatório da vaga
-                </Link>
+                </ButtonLink>
               ) : undefined
             }
           >
@@ -216,12 +216,10 @@ async function JobDetail({
                                     {item?.job && (item.score == null || isActiveJob(item.job.status) || item.job.status === "erro") ? (
                                       <QueueBadge status={item.job.status} />
                                     ) : null}
-                                    <Link
-                                      href={`/painel/vagas/${job.id}/candidaturas/${application.id}`}
-                                      className="text-sm font-semibold underline underline-offset-4"
-                                    >
+                                    <ButtonLink
+                                      href={`/painel/vagas/${job.id}/candidaturas/${application.id}`} size="sm">
                                       Abrir candidatura<span className="sr-only"> de {name}</span>
-                                    </Link>
+                                    </ButtonLink>
                                   </div>
                                 </div>
                                 <div className="flex flex-wrap items-start gap-2">

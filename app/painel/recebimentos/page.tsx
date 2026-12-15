@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import { AutoRefresh } from "@/components/ai/auto-refresh";
 import { RequestAnalysis } from "@/components/ai/request-analysis";
-import { Badge, Card, EmptyState, Notice, PageHeader, PageSkeleton } from "@/components/ui";
+import { Badge, buttonClass, ButtonLink, Card, EmptyState, Notice, PageHeader, PageSkeleton } from "@/components/ui";
 import { requireRole } from "@/lib/auth/dal";
 import { channelLabels } from "@/lib/candidates/rules";
 import { INBOUND_LIMIT, listInbound } from "@/lib/inbound/queries";
@@ -91,12 +91,12 @@ async function Inbound({ searchParams }: { searchParams: PageProps<"/painel/rece
 
                   <div className="flex flex-wrap items-start gap-3 text-sm">
                     {item.candidate ? (
-                      <Link href={`/painel/candidatos/${item.candidate.id}`} className="font-semibold underline underline-offset-4">
+                      <ButtonLink href={`/painel/candidatos/${item.candidate.id}`} size="sm">
                         Ficha de {item.candidate.full_name ?? "candidato sem nome"}
-                      </Link>
+                      </ButtonLink>
                     ) : null}
                     {item.storage_key ? (
-                      <a href={`/painel/recebimentos/${item.id}/arquivo`} target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4">
+                      <a href={`/painel/recebimentos/${item.id}/arquivo`} target="_blank" rel="noreferrer" className={buttonClass({ size: "sm" })}>
                         Abrir arquivo<span className="sr-only"> {label}</span>
                       </a>
                     ) : null}

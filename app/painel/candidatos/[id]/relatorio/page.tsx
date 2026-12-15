@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { PrintButton } from "@/components/print-button";
-import { Card, PageHeader, PageSkeleton } from "@/components/ui";
+import { ButtonLink, Card, PageHeader, PageSkeleton } from "@/components/ui";
 import { getCandidateAi } from "@/lib/ai/queries";
 import { requireActiveProfile } from "@/lib/auth/dal";
 import { getCandidate } from "@/lib/candidates/queries";
@@ -50,9 +49,9 @@ async function CandidateReport({ params }: { params: PageProps<"/painel/candidat
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link href={`/painel/candidatos/${id}`} className="text-sm font-semibold underline underline-offset-4">
+        <ButtonLink href={`/painel/candidatos/${id}`} size="sm">
           ← Voltar para a ficha
-        </Link>
+        </ButtonLink>
         <PrintButton />
       </div>
       <p className="hidden border-b border-line pb-2 text-xs text-ink-soft print:block">

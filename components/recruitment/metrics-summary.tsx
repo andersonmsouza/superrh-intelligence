@@ -1,6 +1,5 @@
-import Link from "next/link";
 
-import { SectionHeading, Stat } from "@/components/ui";
+import { ButtonLink, SectionHeading, Stat } from "@/components/ui";
 import { getMetrics } from "@/lib/recruitment/queries";
 import { formatDays, periodStart } from "@/lib/recruitment/rules";
 
@@ -17,9 +16,9 @@ export async function MetricsSummary({ unitId, href, title }: { unitId: string |
       <SectionHeading
         id="indicadores"
         aside={
-          <Link href={href} className="font-semibold text-ink underline underline-offset-4">
+          <ButtonLink href={href} size="sm">
             Ver todos os indicadores
-          </Link>
+          </ButtonLink>
         }
       >
         {title}

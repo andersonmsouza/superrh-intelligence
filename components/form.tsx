@@ -1,5 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
+import { buttonClass, type ButtonVariant } from "./ui";
+
 /** Estado devolvido pelas Server Actions de formulário. */
 export type FormState = {
   status: "idle" | "error" | "success";
@@ -123,20 +125,8 @@ export function FormMessage({ state }: { state: FormState }) {
   );
 }
 
-type ButtonProps = ComponentProps<"button"> & { variant?: "primary" | "secondary" | "danger" | "destructive" };
+type ButtonProps = ComponentProps<"button"> & { variant?: ButtonVariant };
 
 export function Button({ variant = "primary", className = "", ...props }: ButtonProps) {
-  const variants = {
-    primary: "bg-tag text-tag-ink hover:brightness-95",
-    secondary: "border border-line bg-paper text-ink hover:bg-line/40",
-    danger: "border border-offer/50 bg-paper text-offer hover:bg-offer/10",
-    // Confirmação final de uma ação destrutiva (dentro da janela de confirmação).
-    destructive: "bg-offer text-paper hover:brightness-95",
-  } as const;
-  return (
-    <button
-      className={`inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${className}`}
-      {...props}
-    />
-  );
+  return <button className={`${buttonClass({ variant })} ${className}`} {...props} />;
 }

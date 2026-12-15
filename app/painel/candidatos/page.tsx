@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { Badge, Card, EmptyState, Notice, PageHeader, PageSkeleton } from "@/components/ui";
+import { Badge, ButtonLink, Card, EmptyState, Notice, PageHeader, PageSkeleton } from "@/components/ui";
 import { requireActiveProfile } from "@/lib/auth/dal";
 import { listCandidates, listRegions, PAGE_SIZE } from "@/lib/candidates/queries";
 import {
@@ -162,10 +162,10 @@ async function Candidates({ searchParams }: { searchParams: PageProps<"/painel/c
           {total} {total === 1 ? "candidato" : "candidatos"}
           {filtered ? (
             <>
-              {" · "}
-              <Link href="/painel/candidatos" className="font-semibold text-ink underline underline-offset-4">
+              {" "}
+              <ButtonLink href="/painel/candidatos" size="sm" className="ml-2">
                 Limpar filtros
-              </Link>
+              </ButtonLink>
             </>
           ) : null}
         </p>
@@ -215,9 +215,9 @@ async function Candidates({ searchParams }: { searchParams: PageProps<"/painel/c
       {pages > 1 ? (
         <nav aria-label="Páginas" className="flex items-center justify-between gap-4 text-sm">
           {filters.page > 1 ? (
-            <Link href={candidatesHref(filters, filters.page - 1)} className="font-semibold underline underline-offset-4">
+            <ButtonLink href={candidatesHref(filters, filters.page - 1)} size="sm">
               ← Anteriores
-            </Link>
+            </ButtonLink>
           ) : (
             <span />
           )}
@@ -225,9 +225,9 @@ async function Candidates({ searchParams }: { searchParams: PageProps<"/painel/c
             Página {Math.min(filters.page, pages)} de {pages}
           </span>
           {filters.page < pages ? (
-            <Link href={candidatesHref(filters, filters.page + 1)} className="font-semibold underline underline-offset-4">
+            <ButtonLink href={candidatesHref(filters, filters.page + 1)} size="sm">
               Próximos →
-            </Link>
+            </ButtonLink>
           ) : (
             <span />
           )}

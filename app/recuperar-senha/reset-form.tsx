@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
 
 import { Button, Field, FormMessage, initialFormState } from "@/components/form";
 import { requestPasswordReset } from "@/lib/auth/actions";
+import { ButtonLink } from "@/components/ui";
 
 export function ResetForm() {
   const [state, action, pending] = useActionState(requestPasswordReset, initialFormState);
@@ -23,9 +23,9 @@ export function ResetForm() {
       <Button type="submit" disabled={pending || state.status === "success"}>
         {pending ? "Enviando…" : "Enviar link"}
       </Button>
-      <Link href="/entrar" className="text-sm font-semibold underline underline-offset-4">
+      <ButtonLink href="/entrar" size="sm">
         Voltar para entrar
-      </Link>
+      </ButtonLink>
     </form>
   );
 }

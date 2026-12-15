@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { Badge, Card, EmptyState, Notice, PageHeader, PageSkeleton, SectionHeading } from "@/components/ui";
+import { Badge, buttonClass, ButtonLink, Card, EmptyState, Notice, PageHeader, PageSkeleton, SectionHeading } from "@/components/ui";
 import { requireActiveProfile } from "@/lib/auth/dal";
 import { getCandidate, listRegions } from "@/lib/candidates/queries";
 import { getCandidateAi } from "@/lib/ai/queries";
@@ -109,9 +109,9 @@ async function CandidateSheet({
   return (
     <div className="flex flex-col gap-8">
       <p className="text-sm">
-        <Link href="/painel/candidatos" className="font-semibold underline underline-offset-4">
+        <ButtonLink href="/painel/candidatos" size="sm">
           ← Candidatos
-        </Link>
+        </ButtonLink>
       </p>
 
       {query.perfil === "aprovado" ? <Notice>Perfil profissional aprovado. As próximas comparações com vagas usam este perfil.</Notice> : null}
@@ -215,7 +215,7 @@ async function CandidateSheet({
                           href={`/painel/candidatos/${candidate.id}/curriculos/${resume.id}`}
                           target="_blank"
                           rel="noopener"
-                          className="text-sm font-semibold underline underline-offset-4"
+                          className={buttonClass({ size: "sm" })}
                         >
                           Abrir<span className="sr-only"> {resume.original_filename}</span>
                         </a>

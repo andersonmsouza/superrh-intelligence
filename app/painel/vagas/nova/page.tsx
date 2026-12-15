@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 
-import { Card, PageHeader, PageSkeleton } from "@/components/ui";
+import { ButtonLink, Card, PageHeader, PageSkeleton } from "@/components/ui";
 import { requireActiveProfile } from "@/lib/auth/dal";
 import { listPositions } from "@/lib/jobs/queries";
 import { listUnits } from "@/lib/panel/queries";
@@ -28,9 +27,9 @@ async function NewJob() {
   return (
     <div className="flex flex-col gap-6">
       <p className="text-sm">
-        <Link href="/painel/vagas" className="font-semibold underline underline-offset-4">
+        <ButtonLink href="/painel/vagas" size="sm">
           ← Vagas
-        </Link>
+        </ButtonLink>
       </p>
       <PageHeader
         title="Nova vaga"

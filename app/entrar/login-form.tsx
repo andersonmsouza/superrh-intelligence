@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState } from "react";
 
 import { Button, Field, FormMessage, initialFormState } from "@/components/form";
 import { signIn } from "@/lib/auth/actions";
+import { ButtonLink } from "@/components/ui";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(signIn, initialFormState);
@@ -24,9 +24,9 @@ export function LoginForm() {
       <Button type="submit" disabled={pending}>
         {pending ? "Entrando…" : "Entrar"}
       </Button>
-      <Link href="/recuperar-senha" className="text-sm font-semibold underline underline-offset-4">
+      <ButtonLink href="/recuperar-senha" size="sm">
         Esqueci minha senha
-      </Link>
+      </ButtonLink>
     </form>
   );
 }

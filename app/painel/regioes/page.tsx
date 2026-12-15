@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 
-import { Badge, Card, Notice, PageHeader, PageSkeleton, SectionHeading } from "@/components/ui";
+import { Badge, ButtonLink, Card, Notice, PageHeader, PageSkeleton, SectionHeading } from "@/components/ui";
 import { requireRole } from "@/lib/auth/dal";
 import { countCandidates } from "@/lib/candidates/queries";
 import { listUnits } from "@/lib/panel/queries";
@@ -48,9 +47,9 @@ async function Regions() {
       {counts.regionReview ? (
         <Notice>
           {counts.regionReview} {counts.regionReview === 1 ? "candidato está" : "candidatos estão"} com a região a revisar.{" "}
-          <Link href="/painel/candidatos?revisao=regiao" className="font-semibold underline underline-offset-4">
+          <ButtonLink href="/painel/candidatos?revisao=regiao" size="sm">
             Ver candidatos
-          </Link>
+          </ButtonLink>
         </Notice>
       ) : null}
       {error ? <Notice tone="negative">Não foi possível carregar as regiões. Recarregue a página.</Notice> : null}

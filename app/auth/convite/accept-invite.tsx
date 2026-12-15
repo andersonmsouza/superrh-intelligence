@@ -1,12 +1,12 @@
 "use client";
 
 import { createBrowserClient } from "@supabase/ssr";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import type { Database } from "@/lib/supabase/database.types";
 import { getSupabaseEnv } from "@/lib/supabase/env";
+import { ButtonLink } from "@/components/ui";
 
 type Status = "checking" | "invalid";
 
@@ -58,9 +58,9 @@ export function AcceptInvite() {
     <div role="alert" className="flex flex-col gap-3 text-sm">
       <p className="font-semibold">Este convite é inválido ou já venceu.</p>
       <p>Peça ao administrador que envie um novo convite.</p>
-      <Link href="/entrar" className="font-semibold underline underline-offset-4">
+      <ButtonLink href="/entrar" size="sm">
         Ir para entrar
-      </Link>
+      </ButtonLink>
     </div>
   );
 }
