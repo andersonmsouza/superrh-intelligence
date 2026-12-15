@@ -284,7 +284,7 @@ Fase 1 concluída e aprovada em 2026-12-12.
 | 10.9 | Testar a comparação candidato × vaga | Concluído com fornecedor de mentira; com a IA real, pendente da chave do Gemini |
 | 10.10 | Testar os fluxos de recrutamento | Concluído (telas e pgTAP) |
 | 10.11 | Testar os relatórios | Concluído (relatórios e CSV) |
-| 10.12 | Verificar o desempenho | Concluído no desenvolvimento (0,36 s a 0,46 s). Na demonstração, em 2026-12-15, as telas do painel levavam de 1 s a 2,3 s porque as funções da Vercel rodavam fora do Brasil e o banco fica em São Paulo; `vercel.json` passou a fixar a região `gru1` (São Paulo). Medir de novo após a publicação |
+| 10.12 | Verificar o desempenho | Concluído no desenvolvimento (0,36 s a 0,46 s). Na demonstração, em 2026-12-15, as telas do painel levavam de 1 s a 2,3 s porque as funções da Vercel rodavam fora do Brasil e o banco fica em São Paulo; `vercel.json` passou a fixar a região `gru1` (São Paulo). Medido de novo após a publicação (mesmo dia, admin geral, página completa): visão geral 0,29 s a 0,34 s; vagas, candidatos, indicadores, recebimentos, unidades, usuários e regiões 0,18 s a 0,26 s. O primeiro acesso depois de um tempo parado ainda leva cerca de 2 s (início da função na Vercel) |
 | 10.13 | Verificar a responsividade | Concluído (celular, sem rolagem horizontal) |
 | 10.14 | Revisar a segurança | Concluído (cabeçalhos, segredos, dependências npm, auditoria do banco). `pip-audit` recomendado antes da produção |
 | 10.15 | Corrigir problemas | Concluído (I-1 a I-5; R-1 a R-3 decididos em D-63 e D-64) |
