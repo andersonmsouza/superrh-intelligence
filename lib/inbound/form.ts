@@ -89,7 +89,7 @@ export function validateResumeForm(input: ResumeFormInput): Record<string, strin
   const digits = phoneDigits(input.phone);
   if (digits.length < 10 || digits.length > 13) errors.telefone = ["Informe um telefone com DDD, por exemplo (61) 99999-0000."];
   if (input.region !== OTHER_REGION && !(formRegions as readonly string[]).includes(input.region)) {
-    errors.regiao = ["Selecione de onde você está enviando."];
+    errors.regiao = ["Selecione a região na qual você mora."];
   }
   if (!input.consent) errors.consentimento = ["Para enviar, é preciso concordar com o uso dos seus dados."];
   return errors;

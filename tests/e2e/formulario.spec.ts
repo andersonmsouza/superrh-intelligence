@@ -14,7 +14,7 @@ test.describe("formulário de envio de currículo", () => {
 
     await page.getByLabel("Nome completo").fill("Pessoa de Teste (Fictício)");
     await page.getByLabel("Telefone (WhatsApp)").fill("(61) 90000-0000");
-    await page.getByLabel("De onde você está enviando o currículo?").selectOption("Samambaia");
+    await page.getByLabel("Região na qual você mora?").selectOption("Samambaia");
     await page.getByLabel("Currículo", { exact: true }).setInputFiles({
       name: "curriculo-ficticio.pdf",
       mimeType: "application/pdf",
@@ -33,7 +33,7 @@ test.describe("formulário de envio de currículo", () => {
     await page.goto("/enviar-curriculo");
     await page.getByLabel("Nome completo").fill("Pessoa de Teste (Fictício)");
     await page.getByLabel("Telefone (WhatsApp)").fill("(61) 90000-0000");
-    await page.getByLabel("De onde você está enviando o currículo?").selectOption("Gama");
+    await page.getByLabel("Região na qual você mora?").selectOption("Gama");
     await page.getByLabel("Currículo", { exact: true }).setInputFiles({ name: "falso.pdf", mimeType: "application/pdf", buffer: Buffer.from("MZ não é PDF") });
     await page.getByLabel(/Concordo que a rede use meus dados/).check();
     await page.getByRole("button", { name: "Enviar currículo" }).click();

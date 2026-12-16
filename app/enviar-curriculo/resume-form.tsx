@@ -109,7 +109,7 @@ export function ResumeForm() {
         errors={errors.telefone}
       />
       <SelectField
-        label="De onde você está enviando o currículo?"
+        label="Região na qual você mora?"
         name="regiao"
         required
         options={regionOptions}
