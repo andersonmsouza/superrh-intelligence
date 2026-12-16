@@ -35,6 +35,8 @@ Configuração do Supabase (CLI 3.6, fixado em `package.json`) e migrations vers
 21. `…_processo_em_andamento.sql` (Fase 10): candidato retirado da unidade continua visível durante o processo em andamento (D-63); indicadores separam o que ficou parado em vagas encerradas (D-64).
 22. `…_modo_demonstracao.sql` (Fase 10, D-65 a D-67): modo demonstração, **desligado em todo banco** até ser marcado em `private.settings` (só no `superrh-demo`). Bloqueios para quem usa o painel, IA desligada com aviso e `demo_restore`, a restauração diária. Teste: `SUPABASE_YES=1 npm run test:demo` (no `superrh-dev`, dentro de uma transação desfeita).
 23. `…_demo_restauracao_safeupdate.sql` (Fase 10): a restauração passa a usar `where true` nas limpezas. A API do Supabase carrega a extensão pg-safeupdate, que recusa `DELETE` sem `WHERE`; isso só apareceu no site publicado. O `test:demo` agora confere a definição da função.
+24. `…_recebimento_formulario.sql` (D-68): `inbound_messages.form_data`; `register_inbound_message` recebe os dados do formulário; `link_inbound_resume` usa nome, telefone e região informados e não usa o remetente como e-mail do candidato.
+25. `…_regioes_do_formulario.sql` (D-68): regiões "26 de Setembro" e "Ponte Alta" (com "Ponte Alta do Gama"), que só existiam no desenvolvimento.
 
 ## Testes sem Docker
 

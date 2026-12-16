@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // Formulário de currículo (D-68): arquivo de até 4 MB, abaixo do limite de 4,5 MB da Vercel.
+  experimental: { serverActions: { bodySizeLimit: "4.4mb" } },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

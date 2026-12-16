@@ -614,6 +614,7 @@ export type Database = {
           channel: Database["public"]["Enums"]["document_channel"]
           created_at: string
           external_id: string
+          form_data: Json | null
           id: string
           received_at: string
           sender: string | null
@@ -625,6 +626,7 @@ export type Database = {
           channel: Database["public"]["Enums"]["document_channel"]
           created_at?: string
           external_id: string
+          form_data?: Json | null
           id?: string
           received_at: string
           sender?: string | null
@@ -635,6 +637,7 @@ export type Database = {
           channel?: Database["public"]["Enums"]["document_channel"]
           created_at?: string
           external_id?: string
+          form_data?: Json | null
           id?: string
           received_at?: string
           sender?: string | null
@@ -1305,6 +1308,7 @@ export type Database = {
           p_attachments: number
           p_channel: Database["public"]["Enums"]["document_channel"]
           p_external_id: string
+          p_form?: Json
           p_received_at: string
           p_sender: string
           p_subject: string

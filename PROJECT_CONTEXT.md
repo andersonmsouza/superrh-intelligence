@@ -109,8 +109,8 @@ Um candidato compartilhado pode participar de processos independentes em unidade
 ## 5. Recebimento e armazenamento de currículos
 
 **Canais centralizados:**
-1. WhatsApp da rede.
-2. E-mail da rede.
+1. WhatsApp da rede: só resposta automática com o link do formulário de envio (D-68); o sistema não lê o WhatsApp.
+2. E-mail da rede, que recebe também os envios do formulário (D-68).
 3. **Upload manual** pela plataforma: canal previsto na estrutura (D-13). Os detalhes de implementação serão definidos depois.
 
 Não haverá seis números de WhatsApp nem seis caixas de entrada.
@@ -468,8 +468,9 @@ Requisitos de negócio não mudam por conveniência de implementação. Funciona
 | D-61 | **Produção real preparada, não ligada** (idem): roteiro de entrada em produção (`superrh-prod`) documentado; só é executado depois de P-05, P-07 e P-11. |
 | D-62 | **Acesso à demonstração** (idem; detalhado por D-65): usuários fictícios próprios da demonstração, restaurados automaticamente. |
 | D-65 | **Demonstração aberta ao público do portfólio** (aceito em 2026-12-14): entrada sem senha por perfil (admin geral, responsável, RH); aviso fixo de demonstração com dados fictícios, deixando claro que é um projeto real, construído do zero. Modo demonstração com bloqueios **no banco**: envio de currículos, cadastro de candidatos, convites, desativação de usuários e mudança de conta. O resto do recrutamento fica liberado, e a demonstração é restaurada diariamente ao estado original. |
-| D-66 | **Identificação pública** (aceito em 2026-12-14): na demonstração e em tudo o que for público, o cliente aparece só como "uma rede de supermercados do DF", sem o nome, até o cliente autorizar. P-08: repositório público (ver o registro da Fase 10 sobre o que vai para o repositório público). |
+| D-66 | **Identificação pública** (aceito em 2026-12-14): na demonstração e em tudo o que for público, o cliente aparece só como "uma rede de supermercados do DF", sem o nome, até o cliente autorizar. P-08: repositório público (ver o registro da Fase 10 sobre o que vai para o repositório público). Repositório público = cópia separada, com um único commit, gerada por `scripts/exportar-publico.mjs` (sem histórico, sem `SUPER RH INTELLIGENCE.md`, `DEVELOPMENT_LOG.md` e `.claude/`, com nomes genéricos); o repositório de desenvolvimento continua privado (opção "a", 2026-12-14). |
 | D-67 | **Chave secreta na demonstração** (amplia D-24 só no `superrh-demo`; autorizado em 2026-12-14: "faça o que for melhor"): além dos convites, a chave secreta é usada no servidor para (1) a entrada sem senha nas contas fictícias da demonstração (link de acesso gerado e validado no servidor, sem e-mail) e (2) a restauração diária. As duas só funcionam com o modo demonstração ligado no site **e** marcado no banco. Em desenvolvimento e produção, D-24 continua como está. |
+| D-68 | **WhatsApp com resposta automática e formulário de envio** (autorizado pelo responsável em 2026-12-16; altera os canais da seção 5 e o papel do n8n no WhatsApp): o sistema **não lê o WhatsApp**. A resposta automática do WhatsApp Business (configurada no aplicativo) envia o link da página pública `/enviar-curriculo`. O candidato informa nome, telefone (WhatsApp) e região, anexa o currículo (PDF, DOCX, JPG ou PNG, até 4 MB; fotos são reduzidas no celular) e marca o consentimento. O servidor confere o arquivo pelo conteúdo e envia um e-mail para a **mesma caixa de currículos, pela mesma conta Gmail** (SMTP com senha de app, só no servidor), com um bloco de dados padronizado no corpo. O n8n lê o e-mail como qualquer outro; o serviço reconhece o bloco, guarda os dados em `inbound_messages.form_data` e, na ligação ao candidato, nome, telefone e região do formulário valem mais que a leitura da IA, e o remetente (a própria caixa) nunca vira e-mail do candidato. Desligado por padrão (`FORMULARIO_CURRICULO_ATIVO`); na demonstração, o envio fica desligado. Uso com dados reais depende de P-05 (aviso de privacidade provisório, versão `provisorio-1`). Remove a necessidade de provedor de WhatsApp em P-07. |
 
 > Não há D-10, D-14, D-15 nem D-16: esses itens da validação ficaram pendentes.
 

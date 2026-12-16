@@ -7,7 +7,7 @@
 -- com currículo vigente. Mensagens de e-mail fictícias chegam pelo serviço (service_role).
 -- =============================================================================
 begin;
-select plan(33);
+select plan(39);
 
 insert into auth.users (id, email) values
   ('00000000-0000-4000-a000-0000000008a0', 'f8.admin@teste.invalid'),
@@ -164,6 +164,45 @@ create temp table r5 on commit drop as
 select is(
   (select outcome from public.link_inbound_resume((select resume_id from r5), null, null, null, null, null)),
   'sem_identificacao', 'Sem nome, e-mail e telefone, o currículo vai para revisão manual');
+
+-- Formulário de envio (D-68): o remetente é a própria caixa da rede.
+create temp table m6 on commit drop as
+  select * from public.register_inbound_message('email', '<form-6@teste.invalid>', 'Caixa da Rede <caixa.rede@teste.invalid>',
+    '[Formulário SuperRH] Pedro F8 — Samambaia', now(), 1,
+    '{"nome":"  Pedro   F8 Teste ","telefone":"(61) 98888-0806","regiao":"Samambaia","consentimento":true}'::jsonb);
+select is((select form_data ->> 'regiao' from public.inbound_messages where id = (select message_id from m6)), 'Samambaia',
+  'Dados do formulário ficam com a mensagem');
+create temp table r6 on commit drop as
+  select * from public.register_inbound_resume((select message_id from m6), 0, 'cv.pdf', 'application/pdf', 3000,
+    repeat('6', 64), 'entrada/f8-6.pdf', 'armazenado', null);
+select is(
+  (select outcome from public.link_inbound_resume((select resume_id from r6), 'Nome Lido Pela IA', null, null, 'Gama', null)),
+  'novo', 'Formulário sem e-mail no currículo cria candidato novo');
+select is(
+  (select c.full_name || '|' || c.phone || '|' || c.region_declared || '|' || c.region_status::text
+   from public.candidates c join public.resumes r on r.candidate_id = c.id where r.id = (select resume_id from r6)),
+  'Pedro F8 Teste|(61) 98888-0806|Samambaia|identificada',
+  'Nome, telefone e região do formulário valem mais que a leitura da IA');
+select is(
+  (select c.email from public.candidates c join public.resumes r on r.candidate_id = c.id where r.id = (select resume_id from r6)),
+  null, 'O e-mail da caixa da rede (remetente) não vira e-mail do candidato');
+
+-- Formulário com e-mail no currículo: liga ao candidato existente normalmente.
+create temp table m7 on commit drop as
+  select * from public.register_inbound_message('email', '<form-7@teste.invalid>', 'caixa.rede@teste.invalid', null, now(), 1,
+    '{"nome":"Candidato Um","telefone":"61 97777-0807","regiao":"Ceilândia"}'::jsonb);
+create temp table r7 on commit drop as
+  select * from public.register_inbound_resume((select message_id from m7), 0, 'cv2.pdf', 'application/pdf', 3000,
+    repeat('7', 64), 'entrada/f8-7.pdf', 'armazenado', null);
+select is(
+  (select outcome from public.link_inbound_resume((select resume_id from r7), null, 'c1.f8@teste.invalid', null, null, null)),
+  'existente', 'Formulário com e-mail já cadastrado no currículo liga ao candidato existente');
+
+-- Dados do formulário que não são objeto são ignorados.
+select is(
+  (select form_data from public.inbound_messages where id =
+    (select message_id from public.register_inbound_message('email', '<form-8@teste.invalid>', null, null, now(), 0, '"texto"'::jsonb))),
+  null, 'Formulário inválido não é gravado');
 reset role;
 
 -- -----------------------------------------------------------------------------

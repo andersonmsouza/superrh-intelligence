@@ -57,7 +57,16 @@ Gmail de teste → n8n (IMAP) → POST /recebimentos/json → Storage (entrada/)
   mesma mensagem não duplicam nada (identificador da mensagem).
 - Imagens menores que 20 KB (logotipos e assinaturas de e-mail) são ignoradas.
 
-## WhatsApp (8.2)
+## WhatsApp e formulário de envio (D-68)
 
-Bloqueado por P-07 (provedor e custo; conta empresarial verificada na Meta). O serviço já aceita
-`canal = "whatsapp"` (remetente = telefone); quando o provedor for escolhido, entra um fluxo novo aqui.
+O sistema **não lê o WhatsApp**. A resposta automática do WhatsApp Business envia o link da página
+`/enviar-curriculo`; o envio chega por e-mail a esta mesma caixa e segue o fluxo acima. O serviço reconhece
+o bloco "--- SuperRH: dados do formulário ---" no corpo do e-mail e usa nome, telefone e região informados.
+
+1. **Fluxo do n8n:** reimportar `n8n/recebimento-email.json` (agora ele repassa o corpo do e-mail, campo `texto`).
+2. **Envio pelo site** (no `.env.local` do site; no Gmail, a mesma conta, com outra senha de app ou a mesma):
+   `FORMULARIO_CURRICULO_ATIVO=1`, `CURRICULOS_EMAIL=<a caixa>`, `CURRICULOS_EMAIL_SENHA_APP=<senha de app>`.
+   Só currículos fictícios até P-05.
+3. **WhatsApp Business** (no aplicativo do celular): Ferramentas comerciais → Mensagem de saudação (e, se quiser,
+   Mensagem de ausência), com um texto como:
+   > Olá! Para enviar seu currículo, acesse: https://ENDERECO-DO-SITE/enviar-curriculo

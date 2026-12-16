@@ -289,12 +289,25 @@ Fase 1 concluída e aprovada em 2026-12-12.
 | 10.14 | Revisar a segurança | Concluído (cabeçalhos, segredos, dependências npm, auditoria do banco). `pip-audit` recomendado antes da produção |
 | 10.15 | Corrigir problemas | Concluído (I-1 a I-5; R-1 a R-3 decididos em D-63 e D-64). Ajuste pedido em 2026-12-15: links que levam a outra página (voltar, abrir, ver, gerenciar, limpar filtros, paginação, abrir arquivo) passaram a ter visual de botão (`ButtonLink` e `buttonClass` em `components/ui.tsx`, as mesmas classes do `Button`). Continuam como texto os links no meio de frases, os nomes de candidatos e vagas nas listas e o aviso da demonstração |
 | 10.16 | Revisar a documentação | Concluído (README, manual, checklist, README do banco) |
-| 10.17 | Preparar a implantação na Vercel | Em andamento: modo demonstração implementado e testado (D-65 a D-67; `vercel.json`, `/api/demo/restaurar`); falta criar o `superrh-demo` e publicar |
+| 10.17 | Preparar a implantação na Vercel | Concluída em 2026-12-14: demonstração publicada em `superrh-intelligence-flame.vercel.app`, com os 4 perfis, os bloqueios e o isolamento entre unidades conferidos no site publicado |
 | 10.18 | Implantar o backend Python em serviço compatível | Bloqueado (P-07) |
 | 10.19 | Configurar o n8n em infraestrutura apropriada | Bloqueado (P-07) |
 | 10.20 | Configurar as variáveis de ambiente de produção | Pendente |
 | 10.21 | Executar testes em produção | Pendente |
 | 10.22 | Documentar operação e manutenção | Concluído para o desenvolvimento (`docs/operacao.md`); completar na Parte B |
+
+## Etapa extra — Formulário de envio de currículo (D-68)
+
+**Estado:** autorizada pelo responsável em 2026-12-16 ("autorizo"). Implementada e testada no desenvolvimento; uso com dados reais depende de P-05.
+
+| # | Atividade | Estado |
+|---|---|---|
+| F.1 | Página pública `/enviar-curriculo` (nome, telefone, região, currículo, consentimento) | Concluído |
+| F.2 | Envio por e-mail para a caixa de currículos, pela mesma conta Gmail (SMTP com senha de app) | Concluído; falta o responsável configurar a senha de app e testar com currículo fictício |
+| F.3 | Serviço e banco usam nome, telefone e região do formulário; o e-mail da caixa não vira e-mail do candidato | Concluído (pgTAP, pytest) |
+| F.4 | n8n repassa o corpo do e-mail | Concluído; reimportar o fluxo no n8n |
+| F.5 | Resposta automática do WhatsApp Business com o link | Pendente (responsável, no aplicativo) |
+| F.6 | Aviso de privacidade definitivo | Bloqueado (P-05) |
 
 ---
 

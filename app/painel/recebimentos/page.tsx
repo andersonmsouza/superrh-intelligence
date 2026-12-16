@@ -74,10 +74,20 @@ async function Inbound({ searchParams }: { searchParams: PageProps<"/painel/rece
                     <div className="min-w-0 [overflow-wrap:anywhere]">
                       <p className="font-semibold">{item.original_filename ?? "Mensagem sem anexo"}</p>
                       <p className="text-sm text-ink-soft">
-                        {item.message ? channelLabels[item.message.channel] : "Canal"} · {senderText(item.message?.sender ?? null)} ·{" "}
-                        <time dateTime={item.received_at}>{dateTime.format(new Date(item.received_at))}</time>
+                        {item.message?.form_data
+                          ? "Formulário do site"
+                          : `${item.message ? channelLabels[item.message.channel] : "Canal"} · ${senderText(item.message?.sender ?? null)}`}{" "}
+                        · <time dateTime={item.received_at}>{dateTime.format(new Date(item.received_at))}</time>
                       </p>
-                      {item.message?.subject ? <p className="text-sm text-ink-soft">Assunto: {item.message.subject}</p> : null}
+                      {item.message?.form_data ? (
+                        <p className="text-sm text-ink-soft">
+                          Informado pelo candidato: {[item.message.form_data.nome, item.message.form_data.telefone, item.message.form_data.regiao]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </p>
+                      ) : item.message?.subject ? (
+                        <p className="text-sm text-ink-soft">Assunto: {item.message.subject}</p>
+                      ) : null}
                     </div>
                     <div className="flex shrink-0 flex-wrap items-center gap-2">
                       <Badge tone={state.tone}>{state.label}</Badge>

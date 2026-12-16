@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 import { gerarFluxo } from "../../automacoes/n8n/gerar-fluxo.mjs";
 
-type Envio = { canal: string; id_externo: string; remetente: string | null; assunto: string | null; recebido_em: string | null; anexos: unknown[] };
+type Envio = { canal: string; id_externo: string; remetente: string | null; assunto: string | null; recebido_em: string | null; texto?: string | null; anexos: unknown[] };
 const montarEnvio = new Function(
   `${readFileSync("automacoes/n8n/montar-envio.js", "utf8")}; return montarEnvio;`,
 )() as (email: Record<string, unknown>, anexos: unknown[]) => Envio;
@@ -17,6 +17,7 @@ describe("fluxo do n8n (D-51)", () => {
         from: { text: "Maria (Fictício) <maria@example.com>", value: [{ address: "maria@example.com" }] },
         subject: "Currículo",
         date: "2026-12-13T13:00:00.000Z",
+        text: "Segue meu currículo.",
       },
       [{ nome: "cv.pdf", conteudo_base64: "JVBERi0=" }],
     );
@@ -26,6 +27,7 @@ describe("fluxo do n8n (D-51)", () => {
       remetente: "Maria (Fictício) <maria@example.com>",
       assunto: "Currículo",
       recebido_em: "2026-12-13T13:00:00.000Z",
+      texto: "Segue meu currículo.",
       anexos: [{ nome: "cv.pdf", conteudo_base64: "JVBERi0=" }],
     });
   });

@@ -22,6 +22,8 @@ function montarEnvio(email, anexos) {
     remetente: remetente ? String(remetente).slice(0, 320) : null,
     assunto: email.subject ? String(email.subject).slice(0, 300) : null,
     recebido_em: recebidoEm,
+    // Corpo em texto: o serviço procura nele os dados do formulário de envio (D-68).
+    texto: typeof email.text === "string" ? email.text.slice(0, 20000) : null,
     anexos,
   };
 }

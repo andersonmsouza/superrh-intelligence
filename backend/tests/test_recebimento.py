@@ -206,6 +206,11 @@ def test_rota_json_do_fluxo_do_n8n():
         }
         resposta = c.post("/recebimentos/json", json=corpo, headers=cabecalho)
         assert resposta.status_code == 200, resposta.text
+        from superrh.formulario import FIM, INICIO
+
+        formulario = corpo | {"id_externo": "<j4>", "texto": f"{INICIO}\nNome: Ana (Fictício)\nRegião: Gama\n{FIM}"}
+        assert c.post("/recebimentos/json", json=formulario, headers=cabecalho).status_code == 200
+        assert repo.mensagens[("email", "<j4>")]["formulario"]["nome"] == "Ana (Fictício)"
         assert resposta.json()["itens"][0]["situacao"] == "registrado"
         assert c.post("/recebimentos/json", json=corpo).status_code == 401
         invalido = corpo | {"id_externo": "<j2>", "anexos": [{"nome": "x.pdf", "conteudo_base64": "não é base64!"}]}

@@ -58,6 +58,7 @@ class MensagemJson(BaseModel):
     remetente: str | None = None
     assunto: str | None = None
     recebido_em: str | None = None
+    texto: str | None = Field(default=None, max_length=200_000)  # corpo do e-mail (formulário, D-68)
     anexos: list[AnexoJson] = Field(default_factory=list, max_length=MAXIMO_ANEXOS)
 
 
@@ -140,6 +141,7 @@ def criar_app(
         remetente: Annotated[str | None, Form()] = None,
         assunto: Annotated[str | None, Form()] = None,
         recebido_em: Annotated[str | None, Form()] = None,
+        texto: Annotated[str | None, Form()] = None,
         arquivos: Annotated[list[UploadFile] | None, File()] = None,
         authorization: Annotated[str | None, Header()] = None,
     ) -> dict:
@@ -149,7 +151,7 @@ def criar_app(
             dados = await arquivo.read(LIMITE_ARQUIVO + 1)  # nunca lê mais que o limite
             anexos.append(Anexo(nome=arquivo.filename, dados=dados))
         campos = {"canal": canal, "id_externo": id_externo, "remetente": remetente, "assunto": assunto,
-                  "recebido_em": recebido_em}
+                  "recebido_em": recebido_em, "texto": texto}
         return await processar(campos, anexos)
 
     return app

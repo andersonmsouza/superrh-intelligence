@@ -88,12 +88,12 @@ class RepositorioMemoria:
         return jobs[-1] if jobs else None
 
     # Recebimento automático (Fase 8) ---------------------------------------------
-    def registrar_mensagem(self, canal, id_externo, remetente, assunto, recebido_em, anexos):
+    def registrar_mensagem(self, canal, id_externo, remetente, assunto, recebido_em, anexos, formulario=None):
         self.__dict__.setdefault("mensagens", {})
         chave = (canal, id_externo)
         if chave in self.mensagens:
             return self.mensagens[chave]["id"], True
-        self.mensagens[chave] = {"id": novo_id("msg"), "remetente": remetente, "assunto": assunto}
+        self.mensagens[chave] = {"id": novo_id("msg"), "remetente": remetente, "assunto": assunto, "formulario": formulario}
         return self.mensagens[chave]["id"], False
 
     def registrar_anexo(self, mensagem_id, indice, nome, mime, tamanho, sha256, chave, status, motivo):

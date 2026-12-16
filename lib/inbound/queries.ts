@@ -17,7 +17,7 @@ export async function listInbound({ onlyAttention }: { onlyAttention: boolean })
     .select(
       "id, processing_status, original_filename, mime_type, received_at, file_sha256, storage_key, attention_resolved_at," +
         " candidate:candidates(id, full_name)," +
-        " message:inbound_messages(channel, sender, subject)," +
+        " message:inbound_messages(channel, sender, subject, form_data)," +
         " processing:document_processing(step, status, error_message, created_at)",
     )
     .not("inbound_message_id", "is", null)
@@ -38,7 +38,13 @@ export async function listInbound({ onlyAttention }: { onlyAttention: boolean })
     storage_key: string | null;
     attention_resolved_at: string | null;
     candidate: { id: string; full_name: string | null } | null;
-    message: { channel: "email" | "whatsapp" | "upload"; sender: string | null; subject: string | null } | null;
+    message: {
+      channel: "email" | "whatsapp" | "upload";
+      sender: string | null;
+      subject: string | null;
+      /** Dados do formulário de envio (D-68), quando veio dele. */
+      form_data: { nome?: string; telefone?: string; regiao?: string } | null;
+    } | null;
     processing: { step: string; status: string; error_message: string | null; created_at: string }[];
   };
   const items = ((data ?? []) as unknown as Row[]).map((row) => {

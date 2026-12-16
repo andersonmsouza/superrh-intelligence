@@ -12,6 +12,7 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime
 
+from .formulario import ler_formulario
 from .leitura import EXTENSOES, JPEG, PNG, detectar_tipo
 from .repositorio import Repositorio
 
@@ -62,6 +63,7 @@ def receber(
     assunto: str | None,
     recebido_em: str | None,
     anexos: list[Anexo],
+    texto: str | None = None,
 ) -> dict:
     canal = (canal or "").strip().lower()
     id_externo = (id_externo or "").strip()
@@ -72,8 +74,10 @@ def receber(
     if len(anexos) > MAXIMO_ANEXOS:
         raise RecebimentoInvalido(f"No máximo {MAXIMO_ANEXOS} anexos por mensagem.")
 
+    # E-mail enviado pelo formulário de envio (D-68): nome, telefone e região do candidato.
+    formulario = ler_formulario(texto) if canal == "email" else None
     mensagem_id, ja_recebida = repo.registrar_mensagem(
-        canal, id_externo, remetente, assunto, _data(recebido_em), len(anexos)
+        canal, id_externo, remetente, assunto, _data(recebido_em), len(anexos), formulario
     )
     if ja_recebida:
         log.info("Mensagem %s já recebida antes: nada a fazer", mensagem_id)

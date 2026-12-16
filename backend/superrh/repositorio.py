@@ -36,7 +36,7 @@ class Repositorio(Protocol):
     def enfileirar_extracao(self, resume_id: str) -> None: ...
     # Recebimento automático (Fase 8)
     def registrar_mensagem(self, canal: str, id_externo: str, remetente: str | None, assunto: str | None,
-                           recebido_em: str | None, anexos: int) -> tuple[str, bool]: ...
+                           recebido_em: str | None, anexos: int, formulario: dict | None = None) -> tuple[str, bool]: ...
     def registrar_anexo(self, mensagem_id: str, indice: int, nome: str | None, mime: str | None,
                         tamanho: int | None, sha256: str | None, chave: str | None, status: str,
                         motivo: str | None) -> tuple[str, str]: ...
@@ -167,7 +167,7 @@ class RepositorioSupabase:
         return linhas[0] if linhas else None
 
     # Recebimento automático (Fase 8) ------------------------------------------
-    def registrar_mensagem(self, canal, id_externo, remetente, assunto, recebido_em, anexos):
+    def registrar_mensagem(self, canal, id_externo, remetente, assunto, recebido_em, anexos, formulario=None):
         linha = self._c.rpc(
             "register_inbound_message",
             {
@@ -177,6 +177,7 @@ class RepositorioSupabase:
                 "p_subject": assunto,
                 "p_received_at": recebido_em,
                 "p_attachments": anexos,
+                "p_form": formulario,
             },
         ).execute().data[0]
         return linha["message_id"], linha["already_received"]
